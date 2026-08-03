@@ -1,0 +1,29 @@
+Package: contagionlab
+Type: Package
+Title: Compare Compartment and Agent Models of Disease Spread
+Version: 0.1.0
+Authors@R:
+    person(given = "Contagion Lab",
+           family = "Contributors",
+           role = c("aut", "cre"),
+           email = "maintainer@contagionlab.dev")
+Description: Simulates how a disease spreads through a population.
+    Runs an SEIR compartment model over time and a small agent based
+    model on a contact network. Plots the case curves for both models
+    and writes a report with the parameters and results. Adds
+    intervention options such as vaccination and distancing, and fits
+    model parameters from a case count series.
+License: MIT + file LICENSE
+Encoding: UTF-8
+LazyData: true
+Depends:
+    R (>= 3.6.0)
+Imports:
+    ggplot2,
+    rlang,
+    stats,
+    utils
+Suggests:
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.0.0

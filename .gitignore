@@ -1,0 +1,25 @@
+# R history and session files
+.Rhistory
+.Rapp.history
+.RData
+.Ruserdata
+.Rproj.user
+
+# RStudio project files
+*.Rproj
+.Rproj.user/*
+
+# R package build artifacts
+*.Rcheck/
+*.tar.gz
+*.tgz
+doc/
+Meta/
+
+# Output of the local demo and reports
+/report.md
+/plots/
+
+# OS files
+.DS_Store
+Thumbs.db

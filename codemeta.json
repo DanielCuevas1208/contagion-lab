@@ -1,0 +1,30 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "identifier": "contagionlab",
+  "name": "contagionlab: Compare Compartment and Agent Models of Disease Spread",
+  "description": "Simulates how a disease spreads through a population. Runs an SEIR compartment model and a small agent based model on a contact network. Plots the case curves for both models, writes a report, adds intervention options such as vaccination and distancing, and fits model parameters from a case count series.",
+  "codeRepository": "https://github.com/contagionlab/contagionlab",
+  "license": "https://spdx.org/licenses/MIT",
+  "version": "0.1.0",
+  "programmingLanguage": {
+    "@type": "ComputerLanguage",
+    "name": "R",
+    "url": "https://www.r-project.org"
+  },
+  "runtimePlatform": "R >= 3.6.0",
+  "softwareRequirements": [
+    {"@type": "SoftwareApplication", "name": "ggplot2"},
+    {"@type": "SoftwareApplication", "name": "rlang"},
+    {"@type": "SoftwareApplication", "name": "testthat"}
+  ],
+  "developmentStatus": "active",
+  "dateCreated": "2026-01-01",
+  "dateModified": "2026-08-03",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Contagion Lab Contributors"
+    }
+  ]
+}
