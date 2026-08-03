@@ -6,7 +6,8 @@
 \usage{
 run_comparison(
   compartment_params = seir_params(),
-  agent_params = agent_params()
+  agent_params = agent_params(),
+  stochastic_params = NULL
 )
 }
 \arguments{
@@ -15,16 +16,21 @@ run_comparison(
 
 \item{agent_params}{Parameter set for [run_agent_model()] from
 [agent_params()].}
+
+\item{stochastic_params}{Optional parameter set for
+[run_stochastic_seir()] from [stoch_params()]. When NULL, the
+comparison holds two models.}
 }
 \value{
 A `contagion_comparison` object. It holds the compartment
-  run, the agent run, the combined data, a metrics table, and the
-  parameter sets.
+  run, the agent run, an optional stochastic run, the combined data,
+  a metrics table, and the parameter sets.
 }
 \description{
 Runs the SEIR compartment model and the agent based model, then
 combines the results. The combined data frame is ready for plotting
-and reporting.
+and reporting. Pass `stochastic_params` to add a stochastic SEIR
+run to the comparison.
 }
 \examples{
 result <- run_comparison(
@@ -34,6 +40,6 @@ result <- run_comparison(
 result$metrics
 }
 \seealso{
-[run_seir()], [run_agent_model()], [plot_case_curves()],
-  [write_report()]
+[run_seir()], [run_agent_model()], [run_stochastic_seir()],
+  [plot_case_curves()], [write_report()]
 }

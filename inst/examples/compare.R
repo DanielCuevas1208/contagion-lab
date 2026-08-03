@@ -1,4 +1,4 @@
-# Compare the two models, plot the case curves, and write a report.
+# Compare the models, plot the case curves, and write a report.
 # Run from the package root with: Rscript inst/examples/compare.R
 
 library(contagionlab)
@@ -11,6 +11,10 @@ comparison <- run_comparison(
   agent_params(
     N = 2000, degree = 10, transmission_prob = 0.1,
     latent_days = 2, infectious_days = 6,
+    init_exposed = 10, duration = 90, seed = 42
+  ),
+  stochastic_params = stoch_params(
+    N = 10000, beta = 0.45, sigma = 1 / 2, gamma = 1 / 6,
     init_exposed = 10, duration = 90, seed = 42
   )
 )

@@ -35,6 +35,29 @@ test_that("write_report accepts a single model run", {
   expect_true(any(grepl("SEIR", lines)))
 })
 
+test_that("write_report accepts a stochastic model run", {
+  stochastic <- run_stochastic_seir(stoch_params(duration = 60, seed = 7))
+  path <- tempfile(fileext = ".md")
+  on.exit(unlink(path))
+  write_report(stochastic, path = path)
+  lines <- readLines(path)
+  expect_true(any(grepl("Stochastic", lines)))
+})
+
+test_that("write_report includes a stochastic model in a comparison", {
+  result <- run_comparison(
+    seir_params(duration = 60),
+    agent_params(duration = 60, seed = 7),
+    stochastic_params = stoch_params(duration = 60, seed = 7)
+  )
+  path <- tempfile(fileext = ".md")
+  on.exit(unlink(path))
+  write_report(result, path = path)
+  lines <- readLines(path)
+  expect_true(any(grepl("Stochastic compartment model", lines)))
+  expect_true(any(grepl("stochastic", lines, ignore.case = TRUE)))
+})
+
 test_that("write_report rejects invalid input", {
   expect_error(write_report(list()), "comparison or a model result")
 })
