@@ -30,16 +30,18 @@ write_report <- function(x, path = "report.md", fit = NULL,
     "",
     "## Purpose",
     "",
-    "This report compares two ways to simulate disease spread in a population.",
+    "This report compares ways to simulate disease spread in a population.",
     "The compartment model tracks whole groups over time.",
+    "The stochastic model tracks the same groups with random variation.",
     "The agent based model tracks each person on a contact network.",
     ""
   )
 
   lines <- c(lines, "## Model parameters", "")
   labels <- c(compartment = "SEIR compartment model",
-              agent = "Agent based model")
-  for (model in c("compartment", "agent")) {
+              agent = "Agent based model",
+              stochastic = "Stochastic compartment model")
+  for (model in c("compartment", "agent", "stochastic")) {
     if (!is.null(comparison[[model]])) {
       lines <- c(
         lines,
@@ -80,6 +82,7 @@ write_report <- function(x, path = "report.md", fit = NULL,
   lines <- c(lines, "## Notes", "",
              "Results are deterministic for a fixed seed.",
              "The compartment model uses a fixed step Runge-Kutta integrator.",
+             "The stochastic model draws each day from a binomial distribution.",
              "The agent based model uses the seed in its parameter set.",
              "",
              "Rerun the analysis to confirm the values above."
@@ -100,9 +103,10 @@ as_comparison <- function(x) {
       list(
         compartment = if (x$model == "compartment") x else NULL,
         agent = if (x$model == "agent") x else NULL,
+        stochastic = if (x$model == "stochastic") x else NULL,
         combined = combined,
         metrics = metrics,
-        params = list(x$params)
+        params = stats::setNames(list(x$params), x$model)
       ),
       class = "contagion_comparison"
     ))

@@ -2,18 +2,22 @@
 #'
 #' Runs the SEIR compartment model and the agent based model, then
 #' combines the results. The combined data frame is ready for plotting
-#' and reporting.
+#' and reporting. Pass `stochastic_params` to add a stochastic SEIR
+#' run to the comparison.
 #'
 #' @param compartment_params Parameter set for [run_seir()] from
 #'   [seir_params()].
 #' @param agent_params Parameter set for [run_agent_model()] from
 #'   [agent_params()].
+#' @param stochastic_params Optional parameter set for
+#'   [run_stochastic_seir()] from [stoch_params()]. When NULL, the
+#'   comparison holds two models.
 #'
 #' @return A `contagion_comparison` object. It holds the compartment
-#'   run, the agent run, the combined data, a metrics table, and the
-#'   parameter sets.
-#' @seealso [run_seir()], [run_agent_model()], [plot_case_curves()],
-#'   [write_report()]
+#'   run, the agent run, an optional stochastic run, the combined data,
+#'   a metrics table, and the parameter sets.
+#' @seealso [run_seir()], [run_agent_model()], [run_stochastic_seir()],
+#'   [plot_case_curves()], [write_report()]
 #' @export
 #' @examples
 #' result <- run_comparison(
@@ -22,27 +26,34 @@
 #' )
 #' result$metrics
 run_comparison <- function(compartment_params = seir_params(),
-                           agent_params = agent_params()) {
-  compartment_run <- run_seir(compartment_params)
-  agent_run <- run_agent_model(agent_params)
-
-  combined <- rbind(
-    transform(compartment_run$data, model = "compartment"),
-    transform(agent_run$data, model = "agent")
+                           agent_params = agent_params(),
+                           stochastic_params = NULL) {
+  runs <- list(
+    compartment = run_seir(compartment_params),
+    agent = run_agent_model(agent_params)
   )
+  model_params <- list(compartment = compartment_params, agent = agent_params)
+  if (!is.null(stochastic_params)) {
+    runs$stochastic <- run_stochastic_seir(stochastic_params)
+    model_params$stochastic <- stochastic_params
+  }
 
-  metrics <- rbind(
-    cbind(model = "compartment", sim_metrics(compartment_run$data)),
-    cbind(model = "agent", sim_metrics(agent_run$data))
-  )
+  combined <- do.call(rbind, lapply(names(runs), function(model) {
+    transform(runs[[model]]$data, model = model)
+  }))
+
+  metrics <- do.call(rbind, lapply(names(runs), function(model) {
+    cbind(model = model, sim_metrics(runs[[model]]$data))
+  }))
 
   structure(
     list(
-      compartment = compartment_run,
-      agent = agent_run,
+      compartment = runs$compartment,
+      agent = runs$agent,
+      stochastic = runs$stochastic,
       combined = combined,
       metrics = metrics,
-      params = list(compartment = compartment_params, agent = agent_params)
+      params = model_params
     ),
     class = c("contagion_comparison", "list")
   )

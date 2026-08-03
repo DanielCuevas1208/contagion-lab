@@ -1,0 +1,14 @@
+citHeader("To cite contagionlab in publications, please use:")
+
+citEntry(
+  entry = "Manual",
+  title = "contagionlab: Compare Compartment and Agent Models of Disease Spread",
+  author = person("Contagion Lab Contributors"),
+  year = "2026",
+  note = "R package version 0.2.0",
+  textVersion = paste(
+    "Contagion Lab Contributors (2026).",
+    "contagionlab: Compare Compartment and Agent Models of Disease Spread.",
+    "R package version 0.2.0."
+  )
+)
